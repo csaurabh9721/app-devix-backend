@@ -1,0 +1,23 @@
+package com.appdevix.appdevix_backend.dto;
+
+import com.appdevix.appdevix_backend.entity.Service;
+import lombok.*;
+
+import java.util.List;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ServiceDto {
+    
+    private Long id;
+    private String title;
+    private String description;
+    private String iconName;
+    private String accentColor;
+    private List<String> features;
+    private Service.ServiceStatus status;
+    private Integer displayOrder;
+}
