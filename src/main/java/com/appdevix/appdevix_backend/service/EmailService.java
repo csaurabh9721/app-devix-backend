@@ -43,7 +43,7 @@ public class EmailService {
                     .build();
 
             resendClient.emails().send(request);
-            sendUserConfirmation(req);
+           // sendUserConfirmation(req);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
