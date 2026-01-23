@@ -1,7 +1,7 @@
 package com.appdevix.appdevix_backend.controllers;
 
 import com.appdevix.appdevix_backend.entity.ContactMessage;
-import com.appdevix.appdevix_backend.service.ContactService;
+import com.appdevix.appdevix_backend.service.EmailService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,16 +13,16 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/contact")
 public class ContactController {
 
-    private final ContactService service;
+    private final EmailService emailService;
 
-    public ContactController(ContactService service) {
-        this.service = service;
+    public ContactController(EmailService emailService) {
+        this.emailService = emailService;
     }
 
     @PostMapping("/request")
     public ResponseEntity<String> submitContact(@RequestBody ContactMessage request) {
         try {
-            service.saveContact(request);
+            emailService.notifyAdmin(request);
             return ResponseEntity.ok("Message sent successfully");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to save message");
