@@ -16,33 +16,59 @@ public class EmailService {
     }
 
     public void notifyAdmin(ContactMessage req) {
+        try {
+            SendEmailRequest request = SendEmailRequest.builder()
+                    .from("onboarding@resend.dev")
+                    .to("appdevix.solution@gmail.com")
+                    .subject("📩 New Client Inquiry – AppDevix")
+                    .text("""
+                                    New contact received:
+                                    
+                                    Name: %s
+                                    Email: %s
+                                    Phone: %s
+                                    Subject: %s
+                                    
+                                    Message:
+                                    %s
+                                    """.formatted(
+                                    req.getName(),
+                                    req.getEmail(),
+                                    req.getPhone(),
+                                    req.getSubject(),
+                                    req.getMessage()
+                            )
+                    )
 
-        SendEmailRequest request = SendEmailRequest.builder()
+                    .build();
+
+            resendClient.emails().send(request);
+            sendUserConfirmation(req);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // 🔹 AUTO CONFIRMATION MAIL TO USER
+    private void sendUserConfirmation(ContactMessage req) {
+
+        SendEmailRequest userMail = SendEmailRequest.builder()
                 .from("onboarding@resend.dev")
-                .to("appdevix.solution@gmail.com")
-                .subject("📩 New Client Inquiry – AppDevix")
+                .to(req.getEmail()) // USER EMAIL
+                .subject("✅ We received your message – AppDevix")
                 .text("""
-                                New contact received:
-                                
-                                Name: %s
-                                Email: %s
-                                Phone: %s
-                                Subject: %s
-                                
-                                Message:
-                                %s
-                                """.formatted(
-                                req.getName(),
-                                req.getEmail(),
-                                req.getPhone(),
-                                req.getSubject(),
-                                req.getMessage()
-                        )
-                )
-
+                        Hi %s,
+                        
+                        Thanks for contacting AppDevix 🙌
+                        We have received your message and our team
+                        will get back to you shortly.
+                        
+                        Regards,
+                        AppDevix Team
+                        """.formatted(req.getName()))
                 .build();
 
-        resendClient.emails().send(request);
+        resendClient.emails().send(userMail);
     }
 
 //    private final JavaMailSender mailSender;
