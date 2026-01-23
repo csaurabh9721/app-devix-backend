@@ -25,7 +25,7 @@ public class ContactController {
             emailService.notifyAdmin(request);
             return ResponseEntity.ok("Message sent successfully");
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Failed to save message");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.toString());
 
         }
 
